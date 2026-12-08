@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مباراة كرة قدم — تحميل</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(120% 90% at 50% 0%, #12331f 0%, #08150d 70%);
+    font-family: system-ui, "Segoe UI", "Noto Kufi Arabic", Roboto, Arial, sans-serif; color:#eaf5ee; padding:22px; }
+  main { width:100%; max-width:520px; background:rgba(10,26,17,.9); border:1px solid rgba(255,255,255,.12);
+    border-radius:22px; padding:26px 22px; text-align:center; }
+  .ball { font-size:44px; line-height:1; margin-bottom:6px; }
+  h1 { font-size:24px; margin:6px 0 4px; }
+  .sub { color:#a8c3b2; font-size:14px; margin:0 0 18px; line-height:1.7; }
+  a.dl { display:block; background:#1f9d55; color:#fff; text-decoration:none; font-weight:800; font-size:18px;
+    padding:16px; border-radius:16px; border:1px solid #26b765; }
+  a.dl span { display:block; font-size:12px; font-weight:600; opacity:.85; margin-top:4px; }
+  .meta { font-size:12px; color:#87a596; margin-top:14px; line-height:1.9; direction:ltr; }
+  ul { text-align:start; font-size:14px; color:#c6dccd; line-height:1.9; padding-inline-start:20px; margin:16px 0 0; }
+  .note { font-size:12px; color:#8fa89a; margin-top:16px; line-height:1.8; }
+  button { margin-top:18px; background:transparent; border:1px solid rgba(255,255,255,.22); color:#cfe3d6;
+    border-radius:10px; padding:8px 14px; font-size:13px; font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <div class="ball">⚽</div>
+  <h1 data-ar="مباراة كرة قدم" data-en="Football Match">مباراة كرة قدم</h1>
+  <p class="sub" data-ar="لعبة كرة قدم ثلاثية الأبعاد على هاتفك: ١١ ضد ١١، ضد الكمبيوتر أو لاعبين على نفس الجهاز. تعمل بدون إنترنت."
+     data-en="A 3D football game for your phone: 11 v 11, against the computer or two players on one device. Works offline.">لعبة كرة قدم ثلاثية الأبعاد على هاتفك: ١١ ضد ١١، ضد الكمبيوتر أو لاعبين على نفس الجهاز. تعمل بدون إنترنت.</p>
+
+  <a class="dl" href="Football3D-v1.1.apk" download>
+    <span data-ar="تحميل التطبيق" data-en="Download the app">تحميل التطبيق</span>
+    Football3D v1.1 · 285 KB
+  </a>
+
+  <ul>
+    <li data-ar="٤ دقائق للمباراة، أوضاع أفقية، أزرار جري وتمرير وتسديد" data-en="4 minute matches, landscape, sprint pass and shoot buttons">٤ دقائق للمباراة، أوضاع أفقية، أزرار جري وتمرير وتسديد</li>
+    <li data-ar="صوت وصافرة وتشجيع عند الهدف، مع زر كتم" data-en="Kicks, whistle and a crowd cheer on goals, with a mute button">صوت وصافرة وتشجيع عند الهدف، مع زر كتم</li>
+    <li data-ar="واجهة عربية مع زر تبديل للإنجليزية" data-en="Arabic interface with an English toggle">واجهة عربية مع زر تبديل للإنجليزية</li>
+  </ul>
+
+  <div class="meta">version 1.1 (2) · com.sayed.football3d · Android 5.0+<br>sha256 b3c3474cc1fc03b5d2ebd9375cdcca67a89c80f4c66fd04cf83a66129acf4104</div>
+
+  <p class="note" data-ar="التثبيت: افتح الملف، وإن ظهر تحذير من المصادر غير المعروفة اسمح بالتثبيت من هذا المتصفح. لا يطلب التطبيق أي إذن ولا يتصل بالإنترنت."
+     data-en="Install: open the file and, if Android warns about unknown sources, allow installing from this browser. The app asks for no permissions and never uses the internet.">التثبيت: افتح الملف، وإن ظهر تحذير من المصادر غير المعروفة اسمح بالتثبيت من هذا المتصفح. لا يطلب التطبيق أي إذن ولا يتصل بالإنترنت.</p>
+
+  <button id="lang">English</button>
+</main>
+<script>
+  var lang = 'ar';
+  document.getElementById('lang').addEventListener('click', function () {
+    lang = lang === 'ar' ? 'en' : 'ar';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-ar]').forEach(function (el) { el.textContent = el.dataset[lang]; });
+    this.textContent = lang === 'ar' ? 'English' : 'العربية';
+  });
+</script>
+</body>
+</html>
